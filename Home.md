@@ -1,8 +1,8 @@
 # Block Crafting Wiki
 中文  
-* https://github.com/CPearl0/Block-Crafting/wiki/示例
+* [示例](https://github.com/CPearl0/Block-Crafting/wiki/示例)
 
 ***
 
 English  
-* https://github.com/CPearl0/Block-Crafting/wiki/Example
+* [Example](https://github.com/CPearl0/Block-Crafting/wiki/Example)
