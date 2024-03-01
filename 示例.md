@@ -4,15 +4,16 @@ BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("Test")
     .pattern("ddd", "ggg")
     .pattern("dds", "gdg")
     .center("s", Blocks.STONE)
-    .where("d", b => b == Blocks.DIRT)
-    .where("g", b => b == Blocks.GRASS_BLOCK)
-    .craftingItem(i => i == Items.STICK)
+    .whereCond("d", b => b == Blocks.DIRT)
+    .where("g", Blocks.GRASS_BLOCK)
+    .craftingItem("minecraft:stick")
     .result("2x minecraft:diamond")
     .build());
+
 BlockCrafting.addMultiblockStructure(MultiblockStructureFileBuilder.create("FileTest")
     .file("structures/filetest.nbt")
     .center(Blocks.OAK_LOG)
-    .craftingItem(i => i == Items.STICK)
+    .craftingItemCond(i => i == Items.STICK)
     .result("2x minecraft:diamond")
     .build());
 ```
