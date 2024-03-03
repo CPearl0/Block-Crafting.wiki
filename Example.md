@@ -1,5 +1,5 @@
 ```JavaScript
-BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("Test")
+BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("test:multi1")
     .pattern("ddd", "ggg")
     .pattern("ddd", "ggg")
     .pattern("pds", "gdg")
@@ -8,21 +8,25 @@ BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("Test")
     .where("g", Blocks.GRASS_BLOCK)
     .whereTag("p", "minecraft:planks")
     .craftingItem("minecraft:stick")
-    .result("2x minecraft:diamond")
-    .result(Item.of("minecraft:golden_sword").withNBT({ Unbreakable: 1 }))
+    .resultItem("2x minecraft:diamond")
+    .resultItem(Item.of("minecraft:golden_sword", "{Unbreakable:1b}"))
     .build());
-BlockCrafting.addMultiblockStructure(MultiblockStructureFileBuilder.create("FileTest")
+BlockCrafting.addMultiblockStructure(MultiblockStructureFileBuilder.create("test:multi2")
     .file("structures/filetest.nbt")
     .center(Blocks.OAK_LOG)
     .craftingItemCond(i => i == Items.STICK)
-    .result("100x minecraft:diamond")
+    .resultItem("100x minecraft:diamond")
     .build());
-BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("Test2")
+BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("test:multi3")
     .pattern("d", "s")
     .center("s", "minecraft:granite")
     .where("d", "minecraft:dirt")
     .craftingItemTag("forge:ingots")
-    .result(Item.of("minecraft:acacia_boat", 2), "minecraft:stick")
+    .resultItem(Item.of("minecraft:acacia_boat", 2), "minecraft:stick")
+    .resultEntity("minecraft:blaze")
+    .resultAction((level, pos, player) => {
+        level.setDayTime(0);
+    })
     .build());
 ```
 In the structure defined in the first example, the first (bottom) layer is:
