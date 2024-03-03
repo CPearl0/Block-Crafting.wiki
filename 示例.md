@@ -25,6 +25,8 @@ BlockCrafting.addMultiblockStructure(MultiblockStructureBuilder.create("test:mul
     .resultItem(Item.of("minecraft:acacia_boat", 2), "minecraft:stick")
     .resultEntity("minecraft:blaze")
     .resultAction((level, pos, player) => {
+        var item = player.getMainHandItem();
+        player.setMainHandItem(item.copyWithCount(item.getCount() - 1));
         level.setDayTime(0);
     })
     .build());
